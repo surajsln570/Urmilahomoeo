@@ -36,7 +36,7 @@ export function DashboardSidebar() {
     <aside className="w-full lg:w-64 shrink-0 border-r lg:h-screen lg:sticky top-0 lg:flex flex-col">
       <div className="p-4 flex justify-between w-full border-b">
         <Link href={'/'} className="w-full">
-          <span className="font-bold text-primary">Urmila Clinic</span>
+          <span className="font-bold text-primary">Curative</span>
           <p className="text-xs text-muted-foreground">Admin Dashboard</p>
         </Link>
         <Menu onClick={() => setIsNavOpen(!isNavOpen)} className="lg:hidden" />
