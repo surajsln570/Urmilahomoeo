@@ -6,7 +6,7 @@ import { treatmentSchema } from "@/validations/treatment.schema";
 import { saveUploadedFile, deleteUploadedFile, validateImage } from "@/lib/upload";
 
 // Converted from app/modules/treatment/services/TreatmentServices.php
-export const maxDuration = 60;
+
 export async function getAllTreatments() {
   return prisma.treatment.findMany({ orderBy: { createdAt: "desc" } });
 }
