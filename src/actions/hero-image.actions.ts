@@ -6,7 +6,7 @@ import { saveUploadedFile, deleteUploadedFile, validateImage } from "@/lib/uploa
 
 // Converted from app/modules/website/services/HeroService.php
 // and app/modules/website/controllers/HeroController.php
-
+export const maxDuration = 60;
 export async function getAllHeroImages() {
   return prisma.heroImage.findMany({ orderBy: { createdAt: "desc" } });
 }
