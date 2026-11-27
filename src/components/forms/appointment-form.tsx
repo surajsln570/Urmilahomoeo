@@ -67,7 +67,7 @@ export function AppointmentForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 z-100">
       <div className="space-y-2">
         <Label htmlFor="patientName">Full name</Label>
-        <input type="text" placeholder="Enter Full Name" className="p-2" />
+        {/* <input type="text" placeholder="Enter Full Name" className="p-2" /> */}
         <Input id="patientName"
         // {...register("patientName")} 
         />

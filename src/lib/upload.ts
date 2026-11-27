@@ -1,28 +1,35 @@
-import { put, del } from "@vercel/blob";
+import { v2 as cloudinary } from "cloudinary";
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 export async function saveUploadedFile(file: File, folder: "hero" | "treatments"): Promise<string> {
-  console.log("=== BLOB DEBUG ===");
-  console.log("Token exists:", !!process.env.BLOB_READ_WRITE_TOKEN);
-  console.log("Token prefix:", process.env.BLOB_READ_WRITE_TOKEN?.slice(0, 15));
-  console.log("VERCEL_ENV:", process.env.VERCEL_ENV);
-  console.log("==================");
-  const safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, "_");
-  const pathname = `${folder}/${Date.now()}_${safeName}`;
+  const arrayBuffer = await file.arrayBuffer();
+  const buffer = Buffer.from(arrayBuffer);
 
-  const blob = await put(pathname, file, {
-    access: "public",
-    addRandomSuffix: false,
+  const result = await new Promise<{ secure_url: string }>((resolve, reject) => {
+    cloudinary.uploader.upload_stream(
+      { folder, resource_type: "image" },
+      (error, result) => {
+        if (error || !result) return reject(error);
+        resolve(result);
+      }
+    ).end(buffer);
   });
 
-  // Store the full public URL — it's what <Image src=".."> needs directly.
-  return blob.url;
+  return result.secure_url;
 }
 
 export async function deleteUploadedFile(url: string): Promise<void> {
   try {
-    await del(url);
+    const matches = url.match(/\/upload\/(?:v\d+\/)?(.+)\.[a-z]+$/i);
+    if (!matches) return;
+    await cloudinary.uploader.destroy(matches[1]);
   } catch {
-    // Non-fatal: mirrors the original file_exists() guard before unlink().
+    // Non-fatal
   }
 }
 
