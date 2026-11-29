@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2 } from "lucide-react";
-import { createTreatment, updateTreatment, deleteTreatment } from "@/actions/treatment.actions";
+import { Plus, Pencil, Trash2, UploadCloud } from "lucide-react";
+import { createTreatment, updateTreatment, deleteTreatment, uploadTreatmentImage } from "@/actions/treatment.actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,27 +14,52 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import type { Treatment } from "@prisma/client";
 
-// Converted from resources/js/Pages/cms/Treatment.jsx + TreatmentController + TreatmentServices
 export function TreatmentsManager({ initialTreatments }: { initialTreatments: Treatment[] }) {
   const [treatments, setTreatments] = useState(initialTreatments);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Treatment | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
+  const [imageUrl, setImageUrl] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   function openCreate() {
     setEditing(null);
+    setImageUrl("");
     setOpen(true);
   }
+
   function openEdit(t: Treatment) {
     setEditing(t);
+    setImageUrl(t.image);
     setOpen(true);
+  }
+
+  async function onImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    const formData = new FormData();
+    formData.append("image", file);
+    const result = await uploadTreatmentImage(formData);
+    setUploading(false);
+    if (!result.success) {
+      toast.error(result.message);
+      return;
+    }
+    setImageUrl(result.url as string);
+    toast.success("Image uploaded");
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!imageUrl) {
+      toast.error("Please upload an image first.");
+      return;
+    }
     setSubmitting(true);
     const formData = new FormData(e.currentTarget);
+    formData.set("image", imageUrl);
 
     const result = editing
       ? await updateTreatment(editing.id, formData)
@@ -79,7 +104,7 @@ export function TreatmentsManager({ initialTreatments }: { initialTreatments: Tr
             <DialogHeader>
               <DialogTitle>{editing ? "Edit Treatment" : "Add Treatment"}</DialogTitle>
             </DialogHeader>
-            <form ref={formRef} onSubmit={onSubmit} className="space-y-3" encType="multipart/form-data">
+            <form onSubmit={onSubmit} className="space-y-3">
               <div className="space-y-1">
                 <Label>Disease</Label>
                 <Input name="disease" defaultValue={editing?.disease} maxLength={20} required />
@@ -89,14 +114,32 @@ export function TreatmentsManager({ initialTreatments }: { initialTreatments: Tr
                 <Textarea name="description" defaultValue={editing?.description} required />
               </div>
               <div className="space-y-1">
+                <Label>Image</Label>
+                <div className="flex items-center gap-2">
+                  <Input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="Image URL" />
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="hidden"
+                    ref={fileInputRef}
+                    onChange={onImageUpload}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    disabled={uploading}
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    {uploading ? <Spinner className="h-4 w-4" /> : <UploadCloud className="h-4 w-4" />}
+                  </Button>
+                </div>
+              </div>
+              <div className="space-y-1">
                 <Label>Symptoms</Label>
                 <Textarea name="symptoms" defaultValue={editing?.symptoms} required />
               </div>
-              <div className="space-y-1">
-                <Label>Image {editing && "(leave blank to keep current)"}</Label>
-                <Input type="file" name="image" accept="image/png,image/jpeg,image/webp" />
-              </div>
-              <Button type="submit" className="w-full" disabled={submitting}>
+              <Button type="submit" className="w-full" disabled={submitting || uploading}>
                 {submitting && <Spinner className="mr-2" />}
                 {editing ? "Update" : "Create"}
               </Button>
