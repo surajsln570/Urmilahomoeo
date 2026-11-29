@@ -8,6 +8,8 @@ import { getAllTreatments } from "@/actions/treatment.actions";
 import { Container } from "@/components/ui/container";
 import { HeartHandshake, Stethoscope, Video } from "lucide-react";
 import { getSiteSettings } from "@/actions/site-settings.actions";
+import Page from "@/components/comman/Page";
+import HeroSection from "@/components/website/HeroSection";
 // Converted from routes/web.php `/` + app/modules/website/resources/views/screens/homescreen/homescreen.blade.php
 export default async function HomePage() {
   const [heroImages, treatments, settings] = await Promise.all([
@@ -18,42 +20,15 @@ export default async function HomePage() {
   const hero = heroImages[0];
 
   return (
-    <>
+    <Page className="pt-[80px]">
       <PublicNav
         clinicName={settings.clinicName}
         navSubtitle={settings.navSubtitle}
         logoUrl={settings.logoUrl}
       />
+      <HeroSection hero={hero} settings={settings} />
       <Container>
-        <section className="relative pt-[40px]">
-          <div className="container py-16 grid gap-10 md:grid-cols-2 items-center">
-            <div>
-              <h1 className="text-2xl md:text-5xl font-bold text-primary leading-tight">
-                {settings.heroTitle}
-              </h1>
-              <p className="mt-4 text-muted-foreground text-lg">
-                {settings.heroSubtitle}
-              </p>
-              <div className="mt-6 flex gap-3">
-                <Button size="lg">
-                  <Link href="/appointment">Book Appointment</Link>
-                </Button>
-                <Button size="lg" variant="outline">
-                  <Link href="#treatments">Our Treatments</Link>
-                </Button>
-              </div>
-            </div>
-            <div className="relative h-72 md:h-96 rounded-2xl overflow-hidden bg-muted">
-              {hero ? (
-                <Image src={hero.heroImage} alt="Clinic hero" fill className="object-cover" priority />
-              ) : (
-                <div className="flex h-full items-center justify-center text-muted-foreground">
-                  No hero image published yet
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
+
         <section id="treatments" className="bg-white py-8">
           <div className="container">
             <h2 className="text-3xl font-bold text-center">Our Treatments</h2>
@@ -113,6 +88,6 @@ export default async function HomePage() {
       </Container>
 
       <Footer />
-    </>
+    </Page>
   );
 }

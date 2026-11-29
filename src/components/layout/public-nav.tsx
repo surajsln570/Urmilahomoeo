@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { CalendarCheck, LogIn, Menu, MessageSquareQuote, Stethoscope, UserPlus, UserRound, X } from "lucide-react";
 import { Container } from "../ui/container";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { useSession } from "next-auth/react";
 
 const navLinks = [
   { href: "/#treatments", label: "Treatments", icon: Stethoscope },
@@ -23,7 +24,7 @@ export function PublicNav({ clinicName, navSubtitle, logoUrl }: PublicNavProps) 
   const pathname = usePathname();
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-
+  const { data: session } = useSession();
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8);
     onScroll();
@@ -86,23 +87,35 @@ export function PublicNav({ clinicName, navSubtitle, logoUrl }: PublicNavProps) 
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <Link
-              href="/login"
-              className="inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors hover:bg-primary/10 hover:text-primary"
-            >
-              <UserRound className="h-4 w-4" />
-              Login
-            </Link>
-            <Link
-              href="/appointment"
-              className={clsx(
-                "inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:opacity-90 hover:shadow-md",
-                pathname === "/appointment" && "ring-2 ring-primary/30 ring-offset-2 ring-offset-background"
-              )}
-            >
-              <CalendarCheck className="h-4 w-4" />
-              Book Appointment
-            </Link>
+            {session ? (
+              <Link
+                href="/dashboard"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:opacity-90"
+              >
+                <UserRound className="h-4 w-4" />
+                {session.user.name}
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors hover:bg-primary/10 hover:text-primary"
+                >
+                  <UserRound className="h-4 w-4" />
+                  Login
+                </Link>
+                <Link
+                  href="/appointment"
+                  className={clsx(
+                    "inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:opacity-90 hover:shadow-md",
+                    pathname === "/appointment" && "ring-2 ring-primary/30 ring-offset-2 ring-offset-background"
+                  )}
+                >
+                  <CalendarCheck className="h-4 w-4" />
+                  Book Appointment
+                </Link>
+              </>
+            )}
           </div>
 
           <button
@@ -177,22 +190,35 @@ export function PublicNav({ clinicName, navSubtitle, logoUrl }: PublicNavProps) 
           </nav>
 
           <div className="grid grid-cols-2 gap-3 border-t border-border-secondary p-4">
-            <Link
-              href="/login"
-              onClick={closeNav}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border text-sm font-medium transition-colors hover:bg-primary/10"
-            >
-              <LogIn className="h-4 w-4" />
-              Login
-            </Link>
-            <Link
-              href="/register"
-              onClick={closeNav}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              <UserPlus className="h-4 w-4" />
-              Register
-            </Link>
+            {session ? (
+              <Link
+                href="/dashboard"
+                onClick={closeNav}
+                className="col-span-2 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                <UserRound className="h-4 w-4" />
+                {session.user.name}
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={closeNav}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border text-sm font-medium transition-colors hover:bg-primary/10"
+                >
+                  <LogIn className="h-4 w-4" />
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={closeNav}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  <UserPlus className="h-4 w-4" />
+                  Register
+                </Link>
+              </>
+            )}
           </div>
         </aside>
       </div>
