@@ -13,7 +13,13 @@ const navLinks = [
   { href: "/appointment", label: "Book Appointment", icon: CalendarCheck },
 ];
 
-export function PublicNav() {
+type PublicNavProps = {
+  clinicName: string;
+  navSubtitle: string;
+  logoUrl: string;
+};
+
+export function PublicNav({ clinicName, navSubtitle, logoUrl }: PublicNavProps) {
   const pathname = usePathname();
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -58,12 +64,12 @@ export function PublicNav() {
         <Container className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
             <Avatar size="xl">
-              <AvatarImage src="/logo.png" />
+              <AvatarImage src={logoUrl || "/logo.png"} />
               <AvatarFallback>CN</AvatarFallback>
             </Avatar>
             <div className="leading-tight">
-              <p className="text-base font-bold text-primary lg:text-lg">Curative</p>
-              <p className="text-xs text-text-muted lg:text-sm">Homoeopathic Clinic and Research Center</p>
+              <p className="text-base font-bold text-primary lg:text-lg">{clinicName}</p>
+              <p className="text-xs text-text-muted lg:text-sm">{navSubtitle}</p>
             </div>
           </Link>
 
@@ -131,12 +137,12 @@ export function PublicNav() {
           <div className="flex items-center justify-between border-b border-border-secondary p-4">
             <Link href="/" onClick={closeNav} className="flex items-center gap-3">
               <Avatar size="xl">
-                <AvatarImage src="/logo.png" />
+                <AvatarImage src={logoUrl || "/logo.png"} />
                 <AvatarFallback>CN</AvatarFallback>
               </Avatar>
               <div className="leading-tight">
-                <p className="text-base font-bold text-primary">Curative</p>
-                <p className="text-xs text-text-muted">Homoeopathic Clinic</p>
+                <p className="text-base font-bold text-primary lg:text-lg">{clinicName}</p>
+                <p className="text-xs text-text-muted lg:text-sm">{navSubtitle}</p>
               </div>
             </Link>
             <button

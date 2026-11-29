@@ -7,22 +7,32 @@ import { getActiveHeroImages } from "@/actions/hero-image.actions";
 import { getAllTreatments } from "@/actions/treatment.actions";
 import { Container } from "@/components/ui/container";
 import { HeartHandshake, Stethoscope, Video } from "lucide-react";
+import { getSiteSettings } from "@/actions/site-settings.actions";
 // Converted from routes/web.php `/` + app/modules/website/resources/views/screens/homescreen/homescreen.blade.php
 export default async function HomePage() {
-  const [heroImages, treatments] = await Promise.all([getActiveHeroImages(), getAllTreatments()]);
+  const [heroImages, treatments, settings] = await Promise.all([
+    getActiveHeroImages(),
+    getAllTreatments(),
+    getSiteSettings(),
+  ]);
   const hero = heroImages[0];
+
   return (
     <>
-      <PublicNav />
+      <PublicNav
+        clinicName={settings.clinicName}
+        navSubtitle={settings.navSubtitle}
+        logoUrl={settings.logoUrl}
+      />
       <Container>
         <section className="relative pt-[40px]">
           <div className="container py-16 grid gap-10 md:grid-cols-2 items-center">
             <div>
               <h1 className="text-2xl md:text-5xl font-bold text-primary leading-tight">
-                Gentle Homoeopathic Care for the Whole Family
+                {settings.heroTitle}
               </h1>
               <p className="mt-4 text-muted-foreground text-lg">
-                Natural, individualized treatment for over 100 ailments — trusted by generations.
+                {settings.heroSubtitle}
               </p>
               <div className="mt-6 flex gap-3">
                 <Button size="lg">

@@ -49,6 +49,28 @@ model User {
   @@map("users")
 }
 
+model SiteSettings {
+  id           Int      @id @default(autoincrement())
+  clinicName   String   @default("Curative") @map("clinic_name")
+  tagline      String   @default("Healing Naturally, Living Healthy") @map("tagline")
+  doctorName   String   @default("Dr. Deepak Singh (BHMS)") @map("doctor_name")
+  designation  String   @default("Homoeopathic Consultant") @map("designation")
+  address      String   @default("Baraunsha, Sultanpur, Uttar Pradesh") @map("address")
+  phone        String   @default("+91 9695455228") @map("phone")
+  email        String   @default("deepaksingh901011994@gmail.com") @map("email")
+  hours        String   @default("Mon – Sat, 9:00 AM – 7:00 PM") @map("hours")
+  whatsapp     String   @default("https://wa.me/919695455228") @map("whatsapp")
+  facebook     String   @default("") @map("facebook")
+  instagram    String   @default("") @map("instagram")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  navSubtitle  String   @default("Homoeo Clinic") @map("nav_subtitle")
+  logoUrl      String   @default("") @map("logo_url")
+  heroTitle    String   @default("Gentle Homoeopathic Care for the Whole Family") @map("hero_title")
+  heroSubtitle String   @default("Natural, individualized treatment for over 100 ailments — trusted by generations.") @map("hero_subtitle")
+
+  @@map("site_settings")
+}
+
 // ---------------------------------------------------------------------------
 // Patients
 // (from app/modules/patient/database/migrations/2026_08_04_160816_create_patients_table.php)

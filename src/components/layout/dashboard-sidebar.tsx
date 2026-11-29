@@ -15,6 +15,7 @@ import {
   Clock,
   LogOut,
   Menu,
+  Settings,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -25,6 +26,7 @@ const links = [
   { href: "/dashboard/time-slots", label: "Time Slots", icon: Clock },
   { href: "/dashboard/treatments", label: "Treatments (CMS)", icon: Stethoscope },
   { href: "/dashboard/hero-images", label: "Hero Images (CMS)", icon: ImageIcon },
+  { href: "/dashboard/site-settings", label: "Site Settings", icon: Settings },
   { href: "/dashboard/users", label: "Users", icon: Users },
 ];
 
