@@ -12,8 +12,10 @@ export function formatDate(date: Date | string | number): string {
 }
 
 export function formatTime(date: Date | string | number): string {
+    if (typeof date === "string" && /^\d{2}:\d{2}(:\d{2})?$/.test(date)) {
+        date = `1970-01-01T${date}`;
+    }
     const d = typeof date === "string" || typeof date === "number" ? new Date(date) : date;
-
     return d.toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",

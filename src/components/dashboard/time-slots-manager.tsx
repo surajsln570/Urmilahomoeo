@@ -21,6 +21,7 @@ const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 
 // Converted from resources/js/Pages/appointment/TimeSlots.jsx + TimeSlotService
 export function TimeSlotsManager({ initialSlots }: { initialSlots: TimeSlot[] }) {
+  console.log(initialSlots);
   const [slots, setSlots] = useState(initialSlots);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<TimeSlot | null>(null);
@@ -138,7 +139,7 @@ export function TimeSlotsManager({ initialSlots }: { initialSlots: TimeSlot[] })
           {slots.map((s) => (
             <TableRow key={s.id}>
               <TableCell>{s.day}</TableCell>
-              <TableCell>{formatTime(s.startTime)} - {formatTime(s.endTime)}</TableCell>
+              <TableCell>{formatTime(`1970-01-01T${s.startTime}`)} - {formatTime(`1970-01-01T${s.endTime}`)}</TableCell>
               <TableCell className="capitalize">{s.mode}</TableCell>
               <TableCell>
                 <Badge>{s.status ? "Active" : "Inactive"}</Badge>

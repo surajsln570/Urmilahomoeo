@@ -69,7 +69,7 @@ export function AppointmentForm() {
         <Label htmlFor="patientName">Full name</Label>
         {/* <input type="text" placeholder="Enter Full Name" className="p-2" /> */}
         <Input id="patientName"
-        // {...register("patientName")} 
+          {...register("patientName")}
         />
         {errors.patientName && <p className="text-sm text-destructive">{errors.patientName.message}</p>}
       </div>
