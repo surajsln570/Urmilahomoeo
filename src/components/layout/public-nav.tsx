@@ -3,15 +3,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { CalendarCheck, LogIn, Menu, MessageSquareQuote, Stethoscope, UserPlus, UserRound, X } from "lucide-react";
+import { CalendarCheck, House, LogIn, Menu, MessageSquareQuote, Phone, Stethoscope, UserPlus, UserRound, X } from "lucide-react";
 import { Container } from "../ui/container";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { useSession } from "next-auth/react";
 
 const navLinks = [
+  { href: "/", label: "Home", icon: House },
+  { href: "/appointment", label: "Book Appointment", icon: CalendarCheck },
   { href: "/#treatments", label: "Treatments", icon: Stethoscope },
   { href: "/#testimonials", label: "Testimonials", icon: MessageSquareQuote },
-  { href: "/appointment", label: "Book Appointment", icon: CalendarCheck },
+  { href: "/#contact", label: "Contact", icon: Phone },
+  { href: "/#about", label: "About", icon: UserRound },
 ];
 
 type PublicNavProps = {
@@ -75,7 +78,7 @@ export function PublicNav({ clinicName, navSubtitle, logoUrl }: PublicNavProps) 
           </Link>
 
           <nav className="hidden items-center gap-8 text-sm font-medium lg:flex">
-            {navLinks.slice(0, 2).map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

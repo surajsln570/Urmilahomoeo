@@ -64,73 +64,72 @@ export function AppointmentForm() {
   const today = new Date().toISOString().split("T")[0];
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 z-100">
-      <div className="space-y-2">
-        <Label htmlFor="patientName">Full name</Label>
-        {/* <input type="text" placeholder="Enter Full Name" className="p-2" /> */}
-        <Input id="patientName"
-          {...register("patientName")}
-        />
-        {errors.patientName && <p className="text-sm text-destructive">{errors.patientName.message}</p>}
-      </div>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="patientName">Full name</Label>
+          <Input id="patientName" {...register("patientName")} />
+          {errors.patientName && <p className="text-sm text-destructive">{errors.patientName.message}</p>}
+        </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="patientMobile">Mobile number</Label>
-        <Input id="patientMobile" placeholder="10-digit mobile number" {...register("patientMobile")} />
-        {errors.patientMobile && <p className="text-sm text-destructive">{errors.patientMobile.message}</p>}
-      </div>
+        <div className="space-y-2">
+          <Label htmlFor="patientMobile">Mobile number</Label>
+          <Input id="patientMobile" placeholder="10-digit mobile number" {...register("patientMobile")} />
+          {errors.patientMobile && <p className="text-sm text-destructive">{errors.patientMobile.message}</p>}
+        </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="date">Preferred date</Label>
-        <Input id="date" type="date" min={today} {...register("date")} />
-        {errors.date && <p className="text-sm text-destructive">{errors.date.message}</p>}
-      </div>
+        <div className="space-y-2">
+          <Label htmlFor="date">Preferred date</Label>
+          <Input id="date" type="date" min={today} {...register("date")} />
+          {errors.date && <p className="text-sm text-destructive">{errors.date.message}</p>}
+        </div>
 
-      <div className="space-y-2">
-        <Label>Available time slot</Label>
-        <Controller
-          control={control}
-          name="timeSlotId"
-          render={({ field }) => (
-            <Select onValueChange={(v) => field.onChange(Number(v))} value={field.value ? String(field.value) : undefined}>
-              <SelectTrigger>
-                <SelectValue placeholder={loadingSlots ? "Loading slots..." : "Select a time slot"} />
-              </SelectTrigger>
-              <SelectContent>
-                {slots.length === 0 && (
-                  <div className="px-3 py-2 text-sm text-muted-foreground">
-                    {date ? "No slots available for this date" : "Choose a date first"}
-                  </div>
-                )}
-                {slots.map((slot) => (
-                  <SelectItem key={slot.id} value={String(slot.id)}>
-                    {slot.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
-        />
-        {errors.timeSlotId && <p className="text-sm text-destructive">{errors.timeSlotId.message}</p>}
-      </div>
+        <div className="space-y-2">
+          <Label>Available time slot</Label>
+          <Controller
+            control={control}
+            name="timeSlotId"
+            render={({ field }) => (
+              <Select onValueChange={(v) => field.onChange(Number(v))} value={field.value ? String(field.value) : undefined}>
+                <SelectTrigger>
+                  <SelectValue placeholder={loadingSlots ? "Loading slots..." : "Select a time slot"} />
+                </SelectTrigger>
+                <SelectContent>
+                  {slots.length === 0 && (
+                    <div className="px-3 py-2 text-sm text-muted-foreground">
+                      {date ? "No slots available for this date" : "Choose a date first"}
+                    </div>
+                  )}
+                  {slots.map((slot) => (
+                    <SelectItem key={slot.id} value={String(slot.id)}>
+                      {slot.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
+          {errors.timeSlotId && <p className="text-sm text-destructive">{errors.timeSlotId.message}</p>}
+        </div>
 
-      <div className="space-y-2">
-        <Label>Consultation mode</Label>
-        <Controller
-          control={control}
-          name="mode"
-          render={({ field }) => (
-            <Select onValueChange={field.onChange} value={field.value}>
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="offline">In-clinic</SelectItem>
-                <SelectItem value="online">Online</SelectItem>
-              </SelectContent>
-            </Select>
-          )}
-        />
+        <div className="space-y-2 lg:col-span-2">
+          <Label>Consultation mode</Label>
+          <Controller
+            control={control}
+            name="mode"
+            render={({ field }) => (
+              <Select onValueChange={field.onChange} value={field.value}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="offline">In-clinic</SelectItem>
+                  <SelectItem value="online">Online</SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          />
+        </div>
       </div>
 
       <Button type="submit" className="w-full" disabled={submitting}>
