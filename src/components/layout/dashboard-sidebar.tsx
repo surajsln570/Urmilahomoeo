@@ -42,10 +42,8 @@ export function DashboardSidebar() {
           <p className="text-xs text-muted-foreground">Admin Dashboard</p>
         </Link>
         <Menu onClick={() => setIsNavOpen(!isNavOpen)} className="lg:hidden" />
-        <div>
-
-        </div>
       </div>
+
       <div className="lg:flex flex-col hidden p-3 space-y-1">
         {links.map(({ href, label, icon: Icon }) => {
           const active = pathname === href;
@@ -64,30 +62,38 @@ export function DashboardSidebar() {
           );
         })}
       </div>
-      {isNavOpen && <nav className="flex-1 p-3 space-y-1">
-        {links.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href;
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={cn(
-                "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium",
-                active ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted"
-              )}
-            >
-              <Icon className="h-4 w-4" />
-              {label}
-            </Link>
-          );
-        })}
-      </nav>}
-      {isNavOpen && <div className="p-3 border-t">
-        <Button variant="outline" className="w-full justify-start gap-2" onClick={() => signOut({ callbackUrl: "/login" })}>
-          <LogOut className="h-4 w-4" />
-          Logout
-        </Button>
+
+      {isNavOpen && <div className="fixed h-screen bg-black/20 w-full  z-50 top-0 left-0">
+        <div className="flex bg-white w-[80vw] h-full flex-col">
+          <nav className="flex-1 p-3 space-y-1">
+            {links.map(({ href, label, icon: Icon }) => {
+              const active = pathname === href;
+              return (
+                <Link
+                  onClick={() => setIsNavOpen(false)}
+                  key={href}
+                  href={href}
+                  className={cn(
+                    "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium",
+                    active ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted"
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {<div className="p-3 border-t">
+            <Button variant="outline" className="w-full justify-start gap-2" onClick={() => signOut({ callbackUrl: "/login" })}>
+              <LogOut className="h-4 w-4" />
+              Logout
+            </Button>
+          </div>}
+        </div>
       </div>}
+
       <div className="p-3 hidden lg:block border-t">
         <Button variant="outline" className="w-full justify-start gap-2" onClick={() => signOut({ callbackUrl: "/login" })}>
           <LogOut className="h-4 w-4" />
