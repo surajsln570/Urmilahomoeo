@@ -13,10 +13,17 @@ import { Spinner } from "@/components/ui/spinner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 type Slot = { id: number; label: string };
+type DoctorOption = { id: string; name: string; specialty: string };
 
 // Converted from resources/js/components/appointment/AppointmentForm.jsx
 // + AppointmentController::store() / availableSlots()
-export function AppointmentForm() {
+export function AppointmentForm({
+  doctors = [],
+  defaultDoctorId,
+}: {
+  doctors?: DoctorOption[];
+  defaultDoctorId?: string;
+}) {
   const [slots, setSlots] = useState<Slot[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -30,7 +37,7 @@ export function AppointmentForm() {
     formState: { errors },
   } = useForm<AppointmentInput>({
     resolver: zodResolver(appointmentSchema),
-    defaultValues: { mode: "offline" },
+    defaultValues: { mode: "offline", doctorId: defaultDoctorId ?? "any" },
   });
 
   const date = watch("date");
@@ -112,7 +119,32 @@ export function AppointmentForm() {
           {errors.timeSlotId && <p className="text-sm text-destructive">{errors.timeSlotId.message}</p>}
         </div>
 
-        <div className="space-y-2 lg:col-span-2">
+        {doctors.length > 0 && (
+          <div className="space-y-2">
+            <Label>Doctor</Label>
+            <Controller
+              control={control}
+              name="doctorId"
+              render={({ field }) => (
+                <Select onValueChange={field.onChange} value={field.value ?? "any"}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Any available doctor" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="any">Any available doctor</SelectItem>
+                    {doctors.map((d) => (
+                      <SelectItem key={d.id} value={String(d.id)}>
+                        {d.name} ({d.specialty})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+          </div>
+        )}
+
+        <div className="space-y-2">
           <Label>Consultation mode</Label>
           <Controller
             control={control}

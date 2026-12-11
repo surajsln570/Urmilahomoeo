@@ -6,7 +6,7 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-export async function saveUploadedFile(file: File, folder: "hero" | "treatments"): Promise<string> {
+export async function saveUploadedFile(file: File, folder: "hero" | "treatments" | 'doctors'): Promise<string> {
   const arrayBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(arrayBuffer);
 

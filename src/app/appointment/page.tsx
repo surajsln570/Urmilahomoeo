@@ -3,9 +3,19 @@ import { Footer } from "@/components/layout/footer";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { AppointmentForm } from "@/components/forms/appointment-form";
 import { getSiteSettings } from "@/actions/site-settings.actions";
+import { getPublishedDoctors } from "@/actions/doctors.actions";
 
-export default async function AppointmentPage() {
+export default async function AppointmentPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ doctor?: string }>;
+}) {
+  const { doctor } = await searchParams;
   const settings = await getSiteSettings();
+  const doctors = await getPublishedDoctors();
+
+  const options = doctors.map((d) => ({ id: d.id, name: d.name, specialty: d.specialty }));
+  const defaultDoctorId = options.some((d) => String(d.id) === doctor) ? doctor : undefined;
 
   return (
     <>
@@ -21,7 +31,7 @@ export default async function AppointmentPage() {
             <CardDescription>Choose a date to see available time slots.</CardDescription>
           </CardHeader>
           <CardContent>
-            <AppointmentForm />
+            <AppointmentForm doctors={options} defaultDoctorId={defaultDoctorId} />
           </CardContent>
         </Card>
       </div>

@@ -8,6 +8,7 @@ export const appointmentSchema = z.object({
   timeSlotId: z.coerce.number().int().positive("Please select a time slot"),
   mode: z.enum(["online", "offline"]).default("offline"),
   meetingLink: z.string().url().optional().or(z.literal("")).optional(),
+  doctorId: z.string().nullable().optional(),
 });
 export type AppointmentInput = z.infer<typeof appointmentSchema>;
 

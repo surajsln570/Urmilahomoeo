@@ -10,7 +10,10 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@
 import { formatDate, formatTime } from "@/lib/utils/utils";
 import type { Appointment, TimeSlot } from "@prisma/client";
 
-type AppointmentWithSlot = Appointment & { timeSlot: TimeSlot };
+type AppointmentWithSlot = Appointment & {
+  timeSlot: TimeSlot;
+  doctor: { id: string; name: string; specialty: string } | null;
+};
 
 const statusVariant: Record<string, "success" | "secondary" | "destructive" | "outline-solid"> = {
   pending: "secondary",
@@ -52,6 +55,7 @@ export function AppointmentsManager({ initialAppointments }: { initialAppointmen
         <TableHeader>
           <TableRow>
             <TableHead>Patient</TableHead>
+            <TableHead>Doctor</TableHead>
             <TableHead>Mobile</TableHead>
             <TableHead>Date</TableHead>
             <TableHead>Slot</TableHead>
@@ -64,6 +68,16 @@ export function AppointmentsManager({ initialAppointments }: { initialAppointmen
           {appointments.map((a) => (
             <TableRow key={a.id}>
               <TableCell>{a.patientName}</TableCell>
+              <TableCell>
+                {a.doctor ? (
+                  <>
+                    <p className="font-medium">{a.doctor.name}</p>
+                    <p className="text-xs text-muted-foreground">{a.doctor.specialty}</p>
+                  </>
+                ) : (
+                  <span className="text-muted-foreground">Any doctor</span>
+                )}
+              </TableCell>
               <TableCell>{a.patientMobile}</TableCell>
               <TableCell>{formatDate(a.date)}</TableCell>
               <TableCell>
@@ -91,7 +105,7 @@ export function AppointmentsManager({ initialAppointments }: { initialAppointmen
           ))}
           {appointments.length === 0 && (
             <TableRow>
-              <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
+              <TableCell colSpan={8} className="text-center text-muted-foreground py-8">
                 No appointments yet.
               </TableCell>
             </TableRow>

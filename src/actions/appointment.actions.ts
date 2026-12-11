@@ -9,7 +9,10 @@ import { weekdayFromDate, formatTime } from "@/lib/utils/utils";
 
 export async function getAllAppointments() {
   return prisma.appointment.findMany({
-    include: { timeSlot: true },
+    include: {
+      timeSlot: true,
+      doctor: { select: { id: true, name: true, specialty: true } },
+    },
     orderBy: { createdAt: "desc" },
   });
 }
@@ -19,7 +22,6 @@ function hoursBetween(start: string, end: string) {
   const [eh, em] = end.split(":").map(Number);
   return (eh * 60 + em - (sh * 60 + sm)) / 60;
 }
-
 
 export async function getAvailableSlots(date: string) {
   const dayName = weekdayFromDate(date);
@@ -61,6 +63,19 @@ export async function bookAppointment(input: AppointmentInput) {
     return { success: false, message: "Selected slot is not valid for this date. Please reselect." };
   }
 
+  const doctorId =
+    parsed.data.doctorId && parsed.data.doctorId !== "any" ? parsed.data.doctorId : null;
+
+  if (doctorId) {
+    const doctor = await prisma.doctor.findFirst({
+      where: { id: doctorId, published: true },
+      select: { id: true },
+    });
+    if (!doctor) {
+      return { success: false, message: "Selected doctor is not available." };
+    }
+  }
+
   try {
     const appointment = await prisma.appointment.create({
       data: {
@@ -71,8 +86,12 @@ export async function bookAppointment(input: AppointmentInput) {
         mode: parsed.data.mode,
         meetingLink: parsed.data.meetingLink || null,
         status: "pending",
+        doctorId,
       },
-      include: { timeSlot: true },
+      include: {
+        timeSlot: true,
+        doctor: { select: { id: true, name: true, specialty: true } },
+      },
     });
 
     revalidatePath("/dashboard/appointments");

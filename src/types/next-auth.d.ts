@@ -29,3 +29,15 @@ declare module "next-auth/jwt" {
     mobile: string;
   }
 }
+
+export type Doctor = {
+  slug: string
+  name: string
+  specialty: string
+  qualification: string
+  experience: number // years
+  rating: number
+  reviews: number
+  availability: string
+  image?: string // e.g. "/doctors/anita-sharma.jpg" (put files in /public/doctors)
+}
