@@ -14,17 +14,21 @@ import Section from "@/components/comman/Section";
 import ServiceSection from "@/components/website/ServiceSection";
 import WhyChooseUsSection from "@/components/website/WhyChooseUsSection";
 import AboutSection from "@/components/website/AboutSection";
+import ContactButtons from "@/components/layout/ContactButtons";
+import { DoctorsSection } from "@/components/website/DoctorsSection";
+import { getPublishedDoctors } from "@/actions/doctors.actions";
 // Converted from routes/web.php `/` + app/modules/website/resources/views/screens/homescreen/homescreen.blade.php
 export default async function HomePage() {
-  const [heroImages, treatments, settings] = await Promise.all([
+  const [heroImages, treatments, settings, doctors] = await Promise.all([
     getActiveHeroImages(),
     getAllTreatments(),
     getSiteSettings(),
+    getPublishedDoctors()
   ]);
   const hero = heroImages[0];
 
   return (
-    <Page className="pt-[80px]">
+    <Page className="pt-[80px] relative">
       <PublicNav
         clinicName={settings.clinicName}
         navSubtitle={settings.navSubtitle}
@@ -32,10 +36,12 @@ export default async function HomePage() {
       />
       <HeroSection hero={hero} settings={settings} />
       <ServiceSection treatments={treatments} />
-      <WhyChooseUsSection />
-      <AboutSection settings={settings} hero={hero.heroImage} />
+      <DoctorsSection doctors={doctors} />
+      {/* <AboutSection settings={settings} hero={hero.heroImage} /> */}
+      <WhyChooseUsSection clinicName={settings.clinicName} />
 
       <Footer />
+      <ContactButtons />
     </Page>
   );
 }

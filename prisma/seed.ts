@@ -6,6 +6,9 @@ const prisma = new PrismaClient();
 // Converted from database/seeders/RoleSeeder.php + DatabaseSeeder.php
 async function main() {
   const roleNames = ["Super Admin", "Admin", "Doctor", "Patient"];
+  const doctors = [
+    { slug: "dr-anita-sharma", name: "Dr. Anita Sharma", specialty: "General Physician", qualification: "MBBS, MD (Internal Medicine)", experience: 14, rating: 4.9, reviews: 312, availability: "Mon - Sat, 9 AM - 2 PM", order: 1 },
+  ]
 
   for (const name of roleNames) {
     await prisma.role.upsert({
@@ -93,6 +96,9 @@ async function main() {
       },
     ],
   });
+  for (const d of doctors) {
+    await prisma.doctor.upsert({ where: { slug: d.slug }, update: d, create: d })
+  }
 
   console.log("Seed complete. Login with admin@urmilaclinic.test / password");
 }

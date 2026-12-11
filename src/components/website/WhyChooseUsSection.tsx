@@ -1,16 +1,17 @@
 import React from 'react'
 import Section from '../comman/Section';
 import { HeartHandshake, Stethoscope, Video } from 'lucide-react';
-
-export default function WhyChooseUsSection() {
+import { AppText } from '../comman/AppText';
+type props = {
+    clinicName: string
+}
+export default function WhyChooseUsSection({ clinicName }: props) {
     return (
-        <Section className="relative overflow-hidden bg-secondary/30 py-20 lg:py-32">
-            <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
-            <div className="container relative">
+        <Section className="relative overflow-hidden flex flex-col lg:gap-5">
+            <div className=" relative">
                 <div className="mx-auto max-w-3xl text-center">
-                    <h2 className="text-4xl font-bold tracking-tight lg:text-5xl">Why Choose Us</h2>
-                    <div className="mx-auto mt-6 h-1.5 w-20 rounded-full bg-primary" />
+                    <AppText variant={'h1'} className="">Why Choose </AppText>
+                    <AppText className='text-muted-foreground' variant={'h2'}>{clinicName}</AppText>
                 </div>
                 <div className="mt-16 grid gap-8 md:grid-cols-3 lg:gap-10">
                     {[

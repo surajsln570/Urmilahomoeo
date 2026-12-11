@@ -1,36 +1,37 @@
 import Image from 'next/image'
 import React from 'react'
 import Section from '../comman/Section'
+import { AppText } from '../comman/AppText'
 
 export default function ServiceSection({ treatments }: { treatments: any }) {
     return (
-        <Section id="treatments" className="bg-white py-16">
-            <div className="container">
-                <p className="text-center text-xs tracking-widest text-muted-foreground uppercase mb-2">
+        <Section id="treatments" className=" flex flex-col lg:gap-5">
+            <div className='flex flex-col gap-0'>
+                <AppText variant={'label'} className="text-center text-muted-foreground uppercase">
                     What we treat
-                </p>
-                <h2 className="text-3xl font-medium text-center">Our treatments</h2>
-                <p className="text-center text-muted-foreground mt-2 mb-12 text-sm">
+                </AppText>
+                <AppText variant={'h1'} className="text-center text-secondary-foreground">Our treatments</AppText>
+                <AppText className="text-center text-muted-foreground text-sm">
                     Specializing in 100+ ailments through personalized homeopathic care
-                </p>
+                </AppText>
+            </div>
 
-                <div className="grid gap-6 mddivid-cols-2 lg:grid-cols-3">
-                    {treatments.map((t: any, i: number) => (
-                        <div key={i} className="relative rounded-2xl overflow-hidden h-72">
-                            <Image src={t.image} alt={t.disease} fill className="object-cover" />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                            <div className="absolute bottom-0 left-0 right-0 p-5">
-                                <h3 className="font-medium text-white text-sm mb-1">{t.disease}</h3>
-                                <p className="text-xs text-white/75 line-clamp-2 leading-relaxed">{t.description}</p>
-                            </div>
+            <div className="grid gap-6 mddivid-cols-2 lg:grid-cols-3">
+                {treatments.map((t: any, i: number) => (
+                    <div key={i} className="relative rounded-2xl overflow-hidden h-72">
+                        <Image src={t.image} alt={t.disease} fill className="object-cover" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 p-5">
+                            <AppText variant={'h2'} className="text-background  mb-1">{t.disease}</AppText>
+                            <AppText variant={'label'} className=" text-background/60">{t.description}</AppText>
                         </div>
-                    ))}
-                    {treatments.length === 0 && (
-                        <p className="text-muted-foreground col-span-full text-center py-10">
-                            No treatments published yet.
-                        </p>
-                    )}
-                </div>
+                    </div>
+                ))}
+                {treatments.length === 0 && (
+                    <p className="text-muted-foreground col-span-full text-center py-10">
+                        No treatments published yet.
+                    </p>
+                )}
             </div>
         </Section>
     )

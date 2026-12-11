@@ -22,6 +22,7 @@ import { useState } from "react";
 const links = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/patients", label: "Patients", icon: UserRound },
+  { href: "/dashboard/doctors", label: "Doctors", icon: UserRound },
   { href: "/dashboard/appointments", label: "Appointments", icon: CalendarCheck },
   { href: "/dashboard/time-slots", label: "Time Slots", icon: Clock },
   { href: "/dashboard/treatments", label: "Treatments (CMS)", icon: Stethoscope },
