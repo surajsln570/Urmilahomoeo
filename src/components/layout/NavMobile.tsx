@@ -13,7 +13,7 @@ export default function NavMobile({ isNavOpen, closeNav, logoUrl, clinicName, na
             aria-hidden={!isNavOpen}
             onClick={(e) => e.stopPropagation()}
             className={clsx(
-                "absolute left-0 top-0 flex h-full w-[85vw] max-w-sm flex-col bg-primary shadow-xl transition-transform duration-300",
+                " flex h-full w-[85vw] flex-col bg-primary/95 backdrop-blur-md transition-transform duration-300",
                 isNavOpen ? "translate-x-0" : "-translate-x-full"
             )}
         >

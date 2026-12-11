@@ -20,11 +20,11 @@ const ACCREDITATIONS = [
 
 export default function HeroSection({ settings, hero }: Props) {
     return (
-        <Section className="relative overflow-hidden  text-foreground flex flex-col lg:gap-10 " fullWidth>
+        <Section className="relative overflow-hidden  text-foreground flex flex-col gap-5 lg:gap-10 " fullWidth>
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-2">
 
                 {/* Copy */}
-                <div className="flex flex-col items-start lg:gap-5">
+                <div className="flex flex-col items-start gap-2 lg:gap-5">
                     <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-1.5 text-xs font-medium text-muted-foreground">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         <AppText variant={'label'} className=''> Rated 4.9 by 2,148 patients</AppText>
@@ -53,9 +53,9 @@ export default function HeroSection({ settings, hero }: Props) {
                     </div>
 
                     {/* Stats */}
-                    <div className="grid w-full max-w-sm grid-cols-3 gap-4 border-t border-border pt-5">
+                    <div className="grid w-full max-w-sm grid-cols-3 gap-4 border-t border-border pt-2 md:pt-5">
                         {[
-                            { value: '15+', label: 'Years open' },
+                            { value: '5+', label: 'Years open' },
                             { value: '12k', label: 'Treatments' },
                             { value: '98%', label: 'Return rate' },
                         ].map((stat) => (

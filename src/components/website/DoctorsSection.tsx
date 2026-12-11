@@ -15,14 +15,6 @@ import { Doctor } from "@/types/next-auth"
 import { prisma } from "@/lib/prisma"
 import Link from "next/link"
 
-const WHATSAPP_NUMBER = "919876543210" // clinic number: country code + number, no "+"
-
-function bookingHref(doctor?: any) {
-    const message = doctor
-        ? `Hello, I want to book an appointment with ${doctor.name} (${doctor.specialty}).`
-        : "Hello, I want to book an appointment."
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
-}
 
 function initials(name: string) {
     return name

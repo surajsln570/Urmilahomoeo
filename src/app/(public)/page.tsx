@@ -29,19 +29,14 @@ export default async function HomePage() {
 
   return (
     <Page className="pt-[80px] relative">
-      <PublicNav
-        clinicName={settings.clinicName}
-        navSubtitle={settings.navSubtitle}
-        logoUrl={settings.logoUrl}
-      />
+
       <HeroSection hero={hero} settings={settings} />
-      <ServiceSection treatments={treatments} />
       <DoctorsSection doctors={doctors} />
+      <ServiceSection treatments={treatments} />
       {/* <AboutSection settings={settings} hero={hero.heroImage} /> */}
       <WhyChooseUsSection clinicName={settings.clinicName} />
 
-      <Footer />
-      <ContactButtons />
+
     </Page>
   );
 }

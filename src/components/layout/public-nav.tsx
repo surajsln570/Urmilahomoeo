@@ -109,18 +109,8 @@ export function PublicNav({ clinicName, navSubtitle, logoUrl }: PublicNavProps) 
                   href="/login"
                   className="inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors hover:bg-primary/10 hover:text-primary"
                 >
-                  <UserRound className="h-4 w-4" />
-                  Login
-                </Link>
-                <Link
-                  href="/appointment"
-                  className={clsx(
-                    "inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:opacity-90 hover:shadow-md",
-                    pathname === "/appointment" && "ring-2 ring-primary/30 ring-offset-2 ring-offset-background"
-                  )}
-                >
-                  <CalendarCheck className="h-4 w-4" />
-                  Book Appointment
+                  <Button variant={'secondary'}> <UserRound className="h-4 w-4" />
+                    Login</Button>
                 </Link>
               </>
             )}
@@ -142,7 +132,7 @@ export function PublicNav({ clinicName, navSubtitle, logoUrl }: PublicNavProps) 
       <div
         onClick={closeNav}
         className={clsx(
-          "fixed inset-0 z-50 bg-bg-dark/40 backdrop-blur-[2px] h-screen transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-50 bg-foreground/50 backdrop-blur-[2px] h-full transition-opacity duration-300 lg:hidden",
           isNavOpen ? "visible opacity-100" : "invisible opacity-0"
         )}
       >
